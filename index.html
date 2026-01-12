@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intelligenza Artificiale  – Introduzione</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un sito semplice e moderno per capire cos'è l'Intelligenza Artificiale, come funziona e dove viene usata." />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --accent-strong: #22c55e;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.22s ease;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 42%, #020617 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout base */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 0 0, #22c55e 0, #4f46e5 40%, #020617 100%);
+      box-shadow: 0 0 18px rgba(79, 70, 229, 0.7);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-title span:first-child {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-title span:last-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.4);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-links .primary {
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      color: white;
+      border-color: transparent;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.6);
+    }
+
+    .nav-links .primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 14px 38px rgba(79, 70, 229, 0.75);
+    }
+
+    /* Hero */
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 span {
+      display: inline-block;
+      background: linear-gradient(135deg, #a5b4fc, #4ade80);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #22c55e 0, #4f46e5 45%, #1d2337 100%);
+      box-shadow: 0 14px 38px rgba(79, 70, 229, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 46px rgba(79, 70, 229, 0.9);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.3), transparent);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      opacity: 0.8;
+    }
+
+    /* Hero visual */
+
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .glass-orbit {
+      position: relative;
+      height: 100%;
+      padding: 20px;
+      border-radius: 26px;
+      background: radial-gradient(circle at top, rgba(79, 70, 229, 0.5), transparent 55%),
+        radial-gradient(circle at bottom, rgba(34, 197, 94, 0.2), transparent 60%),
+        rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .orbit-center {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 38px;
+      background: radial-gradient(circle at 20% 0, #e5e7eb 0, #4b5563 45%, #020617 100%);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 18px 60px rgba(15, 23, 42, 0.95);
+    }
+
+    .orbit-center span {
+      font-size: 40px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      inset: 22px;
+      pointer-events: none;
+    }
+
+    .orbit-node {
+      position: absolute;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+
+    .orbit-node strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .orbit-node span {
+      font-size: 13px;
+    }
+
+    .node-1 {
+      top: 28px;
+      right: 22px;
+    }
+
+    .node-2 {
+      bottom: 30px;
+      left: 20px;
+    }
+
+    .node-3 {
+      bottom: 40px;
+      right: 24px;
+    }
+
+    .orbit-footer {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .mini-stat {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-label {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10px;
+    }
+
+    .mini-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Sezioni */
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading p {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.15), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 13px;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-muted);
+    }
+
+    .tag-accent {
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+    }
+
+    /* Timeline */
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(148, 163, 184, 0.7), transparent);
+    }
+
+    .timeline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      position: absolute;
+      left: 0;
+      top: 4px;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .timeline-year {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .timeline-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .faq-question span {
+      font-weight: 500;
+    }
+
+    .faq-toggle {
+      font-size: 16px;
+      opacity: 0.8;
+      width: 20px;
+      text-align: center;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: max-height 0.25s ease, padding-bottom 0.25s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 10px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.45);
+      margin-top: 24px;
+      padding: 14px 20px 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617 60%);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    /* Responsivo */
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 26px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .section-grid,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding-inline: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-inline: 16px;
+      }
+
+      section {
+        padding-inline: 16px;
+      }
+
+      .section-grid,
+      .timeline {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .orbit-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-chip">AI</div>
+        <div class="nav-title">
+          <span>5 SIA</span>
+          <span> MATTEO LLESHI - LORENZO PEZZONI -  RACHELE SIGNORINI - IRENE FILIPPI <BR> - GIACOMO FILIPPELLI -  FRANCESCO GIANNI</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#cos-e">Cos'è</a>
+        <a href="#la-storia">La storia</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#applicazioni">Applicazioni</a>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-badges">
+          <div class="badge">
+            <div class="badge-dot"></div>
+            Intelligenza Artificiale
+          </div>
+        </div>
+        <h1>
+          Capire l’<span>Intelligenza Artificiale</span><br />
+          senza essere un ingegnere.
+        </h1>
+        <p class="hero-subtitle">
+          Una panoramica veloce ma completa su cos’è l’AI, come funziona e
+          perché sta cambiando il modo in cui studiamo, lavoriamo e creiamo.
+        </p>
+
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual">
+        <div class="glass-orbit">
+          <div class="orbit-center">
+            <span>🤖</span>
+          </div>
+
+          <div class="orbit-ring"></div>
+
+          <div class="orbit-node node-1">
+            <span>⚡</span><strong>Machine Learning</strong>
+          </div>
+          <div class="orbit-node node-2">
+            <span>🔤</span><strong>Linguaggio</strong>
+          </div>
+          <div class="orbit-node node-3">
+            <span>🧠</span><strong>Reti neurali</strong>
+          </div>
+
+          <div class="orbit-footer">
+            <div class="mini-stat">
+              <span class="mini-label">Campi</span>
+              <span class="mini-value">Visione, voce, testo</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Uso quotidiano</span>
+              <span class="mini-value">Assistenti, traduttori</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Sfide</span>
+              <span class="mini-value">Etica & regole</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSA È L'AI -->
+    <section id="cos-e">
+      <div class="section-heading">
+        <h2>Cosa si intende per “Intelligenza Artificiale”?</h2>
+        
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>AI ristertta </span>
+          </div>
+          <p class="card-body">
+            È il tipo di AI che abbiamo oggi: modelli molto bravi in compiti specifici,
+            come riconoscere volti, tradurre testi o generare immagini. Non “capiscono”
+            il mondo in generale, ma il loro compito.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🌍</div>
+            <span>AI generale (AGI – teorica)</span>
+          </div>
+          <p class="card-body">
+            È l’idea di un sistema capace di svolgere molti tipi diversi di compiti,
+            con flessibilità simile a quella umana. Al momento è più un obiettivo di
+            ricerca che una realtà concreta.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">⚖️</div>
+            <span>AI come strumento</span>
+          </div>
+          <p class="card-body">
+            L’AI non è “magia”: è matematica, dati e codice. La parte importante
+            non è solo cosa può fare, ma come la usiamo, con quali regole, limiti
+            e responsabilità.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+ <!-- QUI C'È LA STORIA -->
+    <section id="cos-e">
+      <div class="section-heading">
+        <h2>La storia dell'intellgenza artificiale</h2>
+        
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1914</span>
+          </div>
+          <p class="card-body">
+            Leonardo Torres y Quevedo presentò all’Esposizione Universale di Parigi El Ajedrecista, la prima macchina automatica per giocare a scacchi. Basata su elettromagneti, la macchina giocava autonomamente una finale di re e torre contro re, segnalava le mosse illegali dell’avversario umano ed era in grado di dare scacco matto senza alcun intervento umano.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1943</span>
+          </div>
+          <p class="card-body">
+            McCulloch e Pitts, con l’articolo “A Logical Calculus of the Ideas Immanent in Nervous Activity”, pongono le basi teoriche dell’AI e delle neuroscienze computazionali, proponendo il cervello come sistema computazionale e introducendo il concetto di reti neurali artificiali, oggi fondamentali nel deep learning.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1950</span>
+          </div>
+          <p class="card-body">
+            L’articolo “Computing Machinery and Intelligence” di Alan Turing, pubblicato su Mind, è un testo fondamentale dell’intelligenza artificiale. Turing riformula la domanda “Le macchine possono pensare?” introducendo il gioco dell’imitazione, oggi chiamato Test di Turing, che valuta l’intelligenza di una macchina in base alla sua capacità di imitare il comportamento umano in modo indistinguibile. Questo concetto è diventato centrale nello studio dell’AI.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1959</span>
+          </div>
+          <p class="card-body">
+            Arthur Samuel mostrò che un computer può imparare dall’esperienza creando un programma che migliorava nel gioco della dama, introducendo così il concetto di machine learning. Oliver Selfridge propose un modello in cui più unità collaborano per riconoscere schemi, contribuendo allo sviluppo dell’apprendimento automatico e della visione artificiale. John McCarthy immaginò programmi capaci di ragionare usando il buon senso, ponendo le basi per la rappresentazione della conoscenza e il ragionamento nell’intelligenza artificiale.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1980</span>
+          </div>
+          <p class="card-body">
+           Il WABOT-2, sviluppato alla Waseda University tra il 1980 e il 1984, è un robot umanoide progettato come musicista. Evoluzione del WABOT-1, era capace di leggere spartiti, conversare con gli umani, suonare un organo elettronico e accompagnare un cantante, rappresentando un importante progresso nello sviluppo di robot umanoidi capaci di compiti complessi e artistici.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>1995</span>
+          </div>
+          <p class="card-body">
+            Richard Wallace sviluppò il chatbot A.L.I.C.E., evoluzione di ELIZA, capace di sostenere conversazioni più complesse grazie all’uso del Web e del linguaggio AIML per il riconoscimento dei pattern. Questo progetto contribuì in modo significativo allo sviluppo dell’intelligenza artificiale conversazionale, influenzando i chatbot e gli assistenti virtuali moderni.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>2011</span>
+          </div>
+          <p class="card-body">
+            IBM Watson dimostrò le capacità avanzate dell’AI nel linguaggio naturale vincendo al quiz Jeopardy!, mostrando di poter comprendere e rispondere rapidamente a domande complesse. Apple Siri, integrato in iOS, portò l’AI nella vita quotidiana degli utenti permettendo l’interazione vocale con i dispositivi e offrendo un’assistenza personalizzata grazie al machine learning.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>2017</span>
+          </div>
+          <p class="card-body">
+            I ricercatori di Facebook AI Research addestrarono due chatbot a negoziare tra loro, che finirono per creare un linguaggio proprio più efficiente ma incomprensibile agli umani. L’esperimento fu interrotto, ma mostrò come i sistemi di AI possano evolvere autonomamente in modi inattesi.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>2021-2023</span>
+          </div>
+          <p class="card-body">
+            Nel 2021 emergono importanti progressi nell’AI: Google introduce MUM, un modello multitasking e multimodale capace di comprendere e generare linguaggio in molte lingue per migliorare le ricerche complesse; Tesla rilascia Full Self-Driving Beta, un sistema di guida assistita basato su deep learning che avvicina l’obiettivo dell’auto autonoma, pur richiedendo supervisione umana; OpenAI lancia DALL-E, seguito da versioni successive, che permette di generare immagini da descrizioni testuali, ampliando l’uso dell’AI nella creazione di contenuti visivi.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🕰️</div>
+            <span>2024</span>
+          </div>
+          <p class="card-body">
+            Nel 2024 l’AI compie grandi passi avanti: Google presenta Gemini 1.5, capace di gestire contesti molto lunghi; OpenAI annuncia Sora, che genera video da testo; StabilityAI rilascia Stable Diffusion 3 per immagini più avanzate. Google DeepMind estende AlphaFold alla diagnostica genetica, mentre IBM introduce i modelli Granite per applicazioni aziendali. Apple lancia Apple Intelligence, integrando ChatGPT in Siri, e NotebookLM presenta DeepDive, un’AI multimodale che trasforma contenuti in presentazioni audio simili a podcast.
+          </p>
+          <div class="card-tags">
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <!-- COME FUNZIONA -->
+    <section id="come-funziona">
+      <div class="section-heading">
+        <h2>Come funziona (a grandi linee)?</h2>
+        <p>
+          Dietro la maggior parte delle applicazioni moderne c’è il
+          <strong>Machine Learning</strong>: il computer impara da molti esempi invece di
+          essere programmato passo per passo.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1 · Dati</div>
+          <div class="timeline-title">Raccolta e preparazione</div>
+          <p class="timeline-text">
+            Si raccolgono esempi: immagini, frasi, audio, dati numerici. Poi vanno ripuliti
+            e organizzati, perché un modello “impara” solo ciò che trova nei dati.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2 · Modello</div>
+          <div class="timeline-title">Addestramento</div>
+          <p class="timeline-text">
+            Un algoritmo (come una rete neurale) prova a fare previsioni e confronta
+            il risultato con la risposta corretta, correggendo i propri “pesi”
+            milioni di volte.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">3 · Uso</div>
+          <div class="timeline-title">Inferenza</div>
+          <p class="timeline-text">
+            Una volta addestrato, il modello può ricevere nuovi input
+            (un’immagine, una domanda, un suono) e dare in output una risposta:
+            una categoria, un testo, una probabilità, un’azione.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICAZIONI -->
+    <section id="applicazioni">
+      <div class="section-heading">
+        <h2>Dove trovi l’AI nella vita di tutti i giorni?</h2>
+        <p>
+          Spesso usiamo l’AI senza accorgercene. Ecco alcune applicazioni reali,
+          dai social network alla medicina.
+        </p>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">📱</div>
+            <span>Nel tuo smartphone</span>
+          </div>
+          <p class="card-body">
+            Sblocco con riconoscimento facciale, suggerimenti di testo, filtri
+            fotografici, traduzioni in tempo reale: quasi tutto sfrutta modelli
+            di AI specializzati.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Face ID</span>
+            <span class="tag">Traduzione</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🎧</div>
+            <span>Social & intrattenimento</span>
+          </div>
+          <p class="card-body">
+            I feed dei social, le playlist consigliate, i video “per te” sono
+            generati da algoritmi che imparano dai tuoi interessi e dai tuoi clic.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Raccomandazioni</span>
+            <span class="tag">Personalizzazione</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🏥</div>
+            <span>Sanità e ricerca</span>
+          </div>
+          <p class="card-body">
+            Algoritmi di AI aiutano a individuare anomalie in radiografie,
+            proporre possibili diagnosi o supportare la ricerca di nuovi farmaci.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-accent">Diagnostica</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🚗</div>
+            <span>Mobilità</span>
+          </div>
+          <p class="card-body">
+            Dalla guida assistita alle mappe che prevedono il traffico,
+            l’AI viene usata per interpretare l’ambiente e suggerire percorsi più sicuri e veloci.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Auto connesse</span>
+            <span class="tag">Traffico</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🏫</div>
+            <span>Scuola e studio</span>
+          </div>
+          <p class="card-body">
+            Strumenti di AI generativa possono aiutare a riassumere testi, creare quiz,
+            proporre esercizi o spiegare un argomento in modi diversi.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Tutor virtuali</span>
+            <span class="tag">Riassunti</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <div class="card-icon">🏢</div>
+            <span>Lavoro e automazione</span>
+          </div>
+          <p class="card-body">
+            Chatbot, analisi dei dati aziendali, automazione di compiti ripetitivi:
+            l’AI può liberare tempo umano, ma richiede nuove competenze digitali.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-accent">Nuove skill</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-heading">
+        <h2>Domande frequenti sull’AI</h2>
+        <p>
+          Alcuni dubbi e miti comuni: l’AI ruba il lavoro? È davvero pericolosa?
+          Quanto è “intelligente” oggi?
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>L’AI sostituirà completamente gli esseri umani?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <p>
+              L’AI è molto forte in compiti specifici e ripetitivi, ma non ha
+              consapevolezza, emozioni o buon senso generale. È molto più realistico
+              pensare a un cambiamento dei lavori: alcune attività verranno automatizzate,
+              altre diventeranno più richieste (analisi, creatività, gestione dei sistemi).
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>L’AI è sempre oggettiva?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <p>
+              No. I modelli possono imparare i pregiudizi presenti nei dati con cui
+              sono addestrati. Per questo è importante controllare come vengono
+              costruiti, quali dati usano e monitorare i risultati con attenzione.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Serve essere “bravi in matematica” per usare l’AI?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Per usare gli strumenti di AI (per studiare, lavorare, creare contenuti)
+              bastano competenze digitali di base e spirito critico. Per sviluppare
+              nuovi modelli invece sì, servono matematica, programmazione e competenze
+              più tecniche.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Come posso iniziare a studiarla?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Un buon percorso è: concetti base di programmazione, un po’ di
+              statistica/probabilità, poi corsi introduttivi di Machine Learning
+              e piccoli progetti pratici (anche con strumenti “no-code”).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+      </div>
+      <div class="footer-links">
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+  // Scroll morbido ai link interni
+  document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.querySelector(this.getAttribute("data-scroll"));
+      if (!target) return;
+      window.scrollTo({
+        top: target.offsetTop - 70,
+        behavior: "smooth",
+      });
+    });
+  });
+
+  // FAQ a fisarmonica
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var question = item.querySelector(".faq-question");
+    question.addEventListener("click", function () {
+      var isOpen = item.classList.contains("open");
+      // Chiudi tutte
+      document.querySelectorAll(".faq-item").forEach(function (i) {
+        i.classList.remove("open");
+        i.querySelector(".faq-toggle").textContent = "+";
+      });
+      // Apri quella cliccata (se non era già aperta)
+      if (!isOpen) {
+        item.classList.add("open");
+        item.querySelector(".faq-toggle").textContent = "–";
+      }
+    });
+  });
+
+  // Anno automatico nel footer
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
